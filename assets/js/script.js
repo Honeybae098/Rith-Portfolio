@@ -32,58 +32,6 @@ if (sidebarBtn && sidebar) {
 }
 
 // ==========================================
-// Testimonials Variables
-// ==========================================
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// Modal Variables
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// Modal Toggle Function
-const testimonialsModalFunc = function () {
-  if (modalContainer && overlay) {
-    modalContainer.classList.toggle("active");
-    overlay.classList.toggle("active");
-  }
-}
-
-// Add Click Event to All Modal Items
-for (let i = 0; i < testimonialsItem.length; i++) {
-  testimonialsItem[i].addEventListener("click", function () {
-    const avatar = this.querySelector("[data-testimonials-avatar]");
-    const title = this.querySelector("[data-testimonials-title]");
-    const text = this.querySelector("[data-testimonials-text]");
-    
-    if (modalImg && avatar) {
-      modalImg.src = avatar.src;
-      modalImg.alt = avatar.alt;
-    }
-    if (modalTitle && title) {
-      modalTitle.innerHTML = title.innerHTML;
-    }
-    if (modalText && text) {
-      modalText.innerHTML = text.innerHTML;
-    }
-    
-    testimonialsModalFunc();
-  });
-}
-
-// Add Click Event to Modal Close Button
-if (modalCloseBtn) {
-  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-}
-
-if (overlay) {
-  overlay.addEventListener("click", testimonialsModalFunc);
-}
-
-// ==========================================
 // Filter Variables
 // ==========================================
 const filterBtn = document.querySelectorAll("[data-filter-btn]");
@@ -246,7 +194,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe cards and other elements for scroll animations
-document.querySelectorAll('.card, .project-card, .timeline-item, .award-card, .testimonials-card').forEach(el => {
+document.querySelectorAll('.card, .project-card, .timeline-item, .award-card').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
