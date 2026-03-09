@@ -4,119 +4,234 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soputhearith Than - Portfolio</title>
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="assets/css/style.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Loading Animation -->
+  <!-- Skip to Content -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-dot"></div>
+  
+  <!-- Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+  
+  <!-- Loading Screen -->
   <div class="loading-screen" id="loadingScreen">
     <div class="loading-content">
       <div class="loading-spinner"></div>
-      <p>Loading Portfolio...</p>
+      <p>Loading portfolio<span class="loading-dots"></span></p>
     </div>
   </div>
 
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="header-top">
-        <img src="assets/images/rith.jpg" alt="Soputhearith Than" class="avatar">
-        <div class="header-info">
-          <h1>Soputhearith Than</h1>
-          <p class="subtitle">Software Engineer | UX/UI Designer | Youth Empowerment Advocate</p>
-          <p class="tagline">Passionate about technology, education, and social impact</p>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-bracket"><</span>ST<span class="logo-slash">/</span><span class="logo-bracket">></span>
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#volunteer" class="nav-link">Volunteer</a></li>
+        <li><a href="#awards" class="nav-link">Awards</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-elements">
+        <div class="hero-grid-pattern"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+      </div>
+      
+      <div class="hero-content">
+        <div class="hero-text-wrapper">
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-name">Soputhearith Than</h1>
+          <div class="hero-title-wrapper">
+            <span class="hero-title-label">I'm a</span>
+            <span class="hero-title" id="typewriter"></span>
+            <span class="typewriter-cursor">|</span>
+          </div>
+          <p class="hero-tagline">Passionate about technology, education, and social impact</p>
+          
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <span class="btn-text">View My Work</span>
+              <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span class="btn-text">Contact Me</span>
+              <span class="btn-icon"><i class="fas fa-envelope"></i></span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="hero-avatar-wrapper">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring avatar-ring-2"></div>
+          <img src="assets/images/rith.jpg" alt="Soputhearith Than" class="hero-avatar">
         </div>
       </div>
       
-      <!-- Navigation -->
-      <nav class="header-nav">
-        <ul class="nav-list">
-          <li><button class="nav-btn active" data-nav-link data-page="about">About</button></li>
-          <li><button class="nav-btn" data-nav-link data-page="experience">Experience</button></li>
-          <li><button class="nav-btn" data-nav-link data-page="volunteer">Volunteer</button></li>
-          <li><button class="nav-btn" data-nav-link data-page="education">Education</button></li>
-<li><button class="nav-btn" data-nav-link data-page="projects">Projects</button></li>
-          <li><button class="nav-btn" data-nav-link data-page="awards">Awards</button></li>
-          <li><button class="nav-btn" data-nav-link data-page="contact">Contact</button></li>
-        </ul>
-      </nav>
-      
-      <div class="contact-bar">
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-          <a href="mailto:soputhearith.than@gmail.com">soputhearith.than@gmail.com</a>
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-phone"></i></div>
-          <span>(+855) 98-555-008</span>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <span>Phnom Penh, Cambodia</span>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
-<a href="https://www.linkedin.com/in/soputhearith-than-05215b292/?trk=public-profile-join-page" target="_blank">LinkedIn Profile</a>
-        </div>
+        <span>Scroll down</span>
       </div>
-    </header>
+    </section>
 
     <!-- About Section -->
-    <section id="about" class="section active" data-page="about">
-      <h2 class="section-title">About Me</h2>
-      <div class="card">
-        <p class="about-text">
-          Driven by curiosity and a deep commitment to making a difference, I'm passionate about using technology and education to empower Southeast Asian youth and protect the environment. As a lifelong learner, I focus on promoting digital literacy, sustainable practices, and civic engagement to foster regional collaboration and positive change.
-        </p>
-        <p class="about-text">
-          Guided by compassion and a love for new ideas, I value collaboration, integrity, and growth, believing that real progress comes from working together. With calm motivation, I approach every opportunity as a chance to learn, contribute, and make a lasting impact.
-        </p>
-      </div>
-
-      <div class="skills-section">
-        <h2 class="section-title">Skills & Expertise</h2>
-        <div class="skills-grid">
-          <div class="card skill-category">
-            <h3><i class="fas fa-code"></i> Technical Skills</h3>
-            <div class="skill-tags">
-              <span class="skill-tag" data-tooltip="UX/UI Design"><i class="fas fa-pen-fancy"></i> UX/UI Design</span>
-              <span class="skill-tag" data-tooltip="React.js"><i class="fab fa-react"></i> React.js</span>
-              <span class="skill-tag" data-tooltip="React Native"><i class="fas fa-mobile-alt"></i> React Native</span>
-              <span class="skill-tag" data-tooltip="HTML5"><i class="fab fa-html5"></i> HTML5</span>
-              <span class="skill-tag" data-tooltip="CSS3"><i class="fab fa-css3-alt"></i> CSS3</span>
-              <span class="skill-tag" data-tooltip="Tailwind CSS"><i class="fab fa-bootstrap"></i> Tailwind</span>
-              <span class="skill-tag" data-tooltip="C++"><i class="fas fa-code"></i> C++</span>
-              <span class="skill-tag" data-tooltip="Python"><i class="fab fa-python"></i> Python</span>
-              <span class="skill-tag" data-tooltip="Java"><i class="fab fa-java"></i> Java</span>
-              <span class="skill-tag" data-tooltip="Web3"><i class="fab fa-ethereum"></i> Web3</span>
-              <span class="skill-tag" data-tooltip="Videography"><i class="fas fa-video"></i> Videography</span>
-              <span class="skill-tag" data-tooltip="Video Editing"><i class="fas fa-film"></i> Video Editing</span>
-              <span class="skill-tag" data-tooltip="Figma"><i class="fab fa-figma"></i> Figma</span>
-              <span class="skill-tag" data-tooltip="Canva"><i class="fas fa-palette"></i> Canva</span>
-              <span class="skill-tag" data-tooltip="GitHub"><i class="fab fa-github"></i> GitHub</span>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">01.</span>
+          <h2 class="section-title">About Me</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="about-content">
+          <div class="about-text">
+            <p>Driven by curiosity and a deep commitment to making a difference, I'm passionate about using technology and education to empower Southeast Asian youth and protect the environment.</p>
+            <p>As a lifelong learner, I focus on promoting digital literacy, sustainable practices, and civic engagement to foster regional collaboration and positive change.</p>
+            <p>Guided by compassion and a love for new ideas, I value collaboration, integrity, and growth, believing that real progress comes from working together. With calm motivation, I approach every opportunity as a chance to learn, contribute, and make a lasting impact.</p>
+          </div>
+          
+          <div class="skills-container">
+            <h3 class="skills-title"><i class="fas fa-code"></i> Technical Skills</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-pen-fancy"></i></div>
+                <span>UX/UI Design</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-react"></i></div>
+                <span>React.js</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+                <span>React Native</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <span>HTML5</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                <span>CSS3</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+                <span>Tailwind</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-code"></i></div>
+                <span>C++</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                <span>Python</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-java"></i></div>
+                <span>Java</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-ethereum"></i></div>
+                <span>Web3</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-video"></i></div>
+                <span>Videography</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-film"></i></div>
+                <span>Video Editing</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-figma"></i></div>
+                <span>Figma</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                <span>Canva</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-github"></i></div>
+                <span>GitHub</span>
+              </div>
             </div>
           </div>
-          <div class="card skill-category">
-            <h3><i class="fas fa-users"></i> Soft Skills</h3>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fas fa-crown"></i> Leadership</span>
-              <span class="skill-tag"><i class="fas fa-tasks"></i> Project Management</span>
-              <span class="skill-tag"><i class="fas fa-comments"></i> Communication</span>
-              <span class="skill-tag"><i class="fas fa-users-cog"></i> Team Collaboration</span>
-              <span class="skill-tag"><i class="fas fa-search"></i> Research & Analysis</span>
-              <span class="skill-tag"><i class="fas fa-puzzle-piece"></i> Problem-solving</span>
-              <span class="skill-tag"><i class="fas fa-sync-alt"></i> Adaptation</span>
-              <span class="skill-tag"><i class="fas fa-calendar-check"></i> Event Planning</span>
-            </div>
-          </div>
-          <div class="card skill-category">
-            <h3><i class="fas fa-language"></i> Languages</h3>
-            <div class="skill-tags">
-              <span class="skill-tag"><i class="fas fa-flag"></i> Khmer (Native)</span>
-              <span class="skill-tag"><i class="fas fa-language"></i> English (Fluent)</span>
+          
+          <div class="skills-container">
+            <h3 class="skills-title"><i class="fas fa-users"></i> Soft Skills</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-crown"></i></div>
+                <span>Leadership</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-tasks"></i></div>
+                <span>Project Management</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-comments"></i></div>
+                <span>Communication</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-users-cog"></i></div>
+                <span>Team Collaboration</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-search"></i></div>
+                <span>Research & Analysis</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-puzzle-piece"></i></div>
+                <span>Problem-solving</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-sync-alt"></i></div>
+                <span>Adaptation</span>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-calendar-check"></i></div>
+                <span>Event Planning</span>
+              </div>
             </div>
           </div>
         </div>
@@ -124,204 +239,219 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="section" data-page="experience">
-      <h2 class="section-title">Professional Experience</h2>
-      
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Project Coordinator</h3>
-              <div class="timeline-date">March 2025 – Present</div>
-              <div class="timeline-company">Ambassador Youth Council (AYC), U.S. Embassy Cambodia</div>
-            </div>
-            <div class="timeline-desc">
-              Led youth-centered initiatives in collaboration with the U.S. Embassy, coordinating project planning and implementation. Facilitated team collaboration, managed outreach strategies, and represented youth perspectives in national discussions. Former Role: Financial and Logistic Officer (FLO), March 2023 – March 2024.
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">02.</span>
+          <h2 class="section-title">Experience</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">March 2025 – Present</span>
+              <h3 class="timeline-title">Project Officer</h3>
+              <span class="timeline-company">Ambassador Youth Council (AYC), U.S. Embassy Cambodia</span>
+              <p class="timeline-desc">Led youth-centered initiatives in collaboration with the U.S. Embassy.</p>
             </div>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Co-Founder / Media & Communication Coordinator</h3>
-              <div class="timeline-date">March 8–9, 2025</div>
-              <div class="timeline-company">The Charity Campaign</div>
-            </div>
-            <div class="timeline-desc">
-              Co-founded and led a two-day charity event, managing concept development, logistics, and volunteer coordination. Directed media production and outreach, reaching 440 primary students across Wat Lolei Primary School (Siem Reap) and Prek Tnot Primary School (Kampot).
+          
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">March 8–9, 2025</span>
+              <h3 class="timeline-title">Co-Founder / Media & Communication Coordinator</h3>
+              <span class="timeline-company">The Charity Campaign</span>
+              <p class="timeline-desc">Co-founded a two-day charity event reaching 440 primary students.</p>
             </div>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Project Lead & Front-End Developer</h3>
-              <div class="timeline-date">May 2023 – Present</div>
-              <div class="timeline-company">AI ChatBot</div>
-            </div>
-            <div class="timeline-desc">
-              Leading multiple software development projects including AI-Chat for University, Smart-Bank Web3, and ScholarPro. Designed and developed user-focused UX/UI components, managed team coordination, and oversaw project documentation from conception to deployment.
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Videographer & Editor</h3>
-              <div class="timeline-date">March 2023 – Present</div>
-              <div class="timeline-company">Event Marketing Campaigns</div>
-            </div>
-            <div class="timeline-desc">
-              Produced creative video content and storyboards for promotional campaigns. Increased participant engagement by aligning media with target audience interests. Strengthened skills in videography, storytelling, and digital marketing.
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Class Vice President</h3>
-              <div class="timeline-date">December 2019 – September 2022</div>
-              <div class="timeline-company">Chea Sim Santhormok High School</div>
-            </div>
-            <div class="timeline-desc">
-              Facilitated CHARACTER lessons and student-led activities to build teamwork and engagement. Led classroom initiatives, enhancing leadership, communication, and public speaking abilities.
+          
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">May 2023 – Present</span>
+              <h3 class="timeline-title">Project Lead & Front-End Developer</h3>
+              <span class="timeline-company">AI ChatBot</span>
+              <p class="timeline-desc">Leading multiple software development projects including AI-Chat, Smart-Bank Web3, and ScholarPro.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-      <!-- Volunteer Section -->
-    <section id="volunteer" class="section" data-page="volunteer">
-      <h2 class="section-title">Volunteer Experience</h2>
-      <p class="section-subtitle">Making a difference through service and leadership</p>
-      
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/jumeanh.jpeg" alt="Project Coordinator" class="timeline-img" onerror="this.style.display='none'">
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">03.</span>
+          <h2 class="section-title">Projects</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="projects-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="development">Development</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="social">Social Impact</button>
+        </div>
+        
+        <div class="projects-grid">
+          <div class="project-card" data-category="development">
+            <div class="project-image">
+              <img src="assets/images/project-1.jpg" alt="AI-Chat" loading="lazy">
+              <div class="project-overlay">
+                <a href="#" class="project-link-icon"><i class="fab fa-github"></i></a>
+              </div>
             </div>
-            <div class="timeline-header">
-              <h3>Project Coordinator</h3>
-              <div class="timeline-date">March 2025 – Present</div>
-              <div class="timeline-company">Ambassador Youth Council (AYC), U.S. Embassy Cambodia</div>
+            <div class="project-info">
+              <h3>AI-Chat for University</h3>
+              <span class="project-role">Project Lead & Backend Developer</span>
+              <p>AI-powered chat system for university students.</p>
+              <div class="project-tech">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">AI</span>
+              </div>
             </div>
-            <div class="timeline-desc">
-              Led youth-centered initiatives in collaboration with the U.S. Embassy, coordinating project planning and implementation. Facilitated team collaboration, managed outreach strategies, and represented youth perspectives in national discussions.
+          </div>
+          
+          <div class="project-card" data-category="development">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-university"></i>
+              </div>
+              <div class="project-overlay">
+                <a href="#" class="project-link-icon"><i class="fab fa-github"></i></a>
+              </div>
             </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-users"></i> 100+ Youth Engaged</span>
-              <span class="impact-tag"><i class="fas fa-handshake"></i> National Collaboration</span>
+            <div class="project-info">
+              <h3>Smart-Bank Web3</h3>
+              <span class="project-role">Front-End Developer</span>
+              <p>Web3 banking interface with blockchain features.</p>
+              <div class="project-tech">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Web3</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card" data-category="development">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div class="project-overlay">
+                <a href="#" class="project-link-icon"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>ScholarPro</h3>
+              <span class="project-role">Front-End Developer</span>
+              <p>Scholarship management system.</p>
+              <div class="project-tech">
+                <span class="tech-tag">React Native</span>
+                <span class="tech-tag">UX/UI</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card featured" data-category="social">
+            <div class="project-image">
+              <div class="project-placeholder featured-placeholder">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <div class="project-overlay">
+                <a href="#" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <span class="featured-badge"><i class="fas fa-star"></i> Featured</span>
+              <h3>STEAMIE Initiative</h3>
+              <span class="project-role">Co-Founder</span>
+              <p>Promoting STEAM education in rural Cambodia.</p>
+              <div class="project-tech">
+                <span class="tech-tag">Education</span>
+                <span class="tech-tag">Non-profit</span>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/charity.png" alt="The Charity Campaign" class="timeline-img" onerror="this.style.display='none'">
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">04.</span>
+          <h2 class="section-title">Volunteer</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="volunteer-grid">
+          <div class="volunteer-card">
+            <div class="volunteer-image">
+              <img src="assets/images/jumeanh.jpeg" alt="AYC" loading="lazy">
             </div>
-            <div class="timeline-header">
-              <h3>Co-Founder & Event Coordinator</h3>
-              <div class="timeline-date">March 8–9, 2025</div>
-              <div class="timeline-company">The Charity Campaign</div>
-            </div>
-            <div class="timeline-desc">
-              Co-founded and led a two-day charity event, managing concept development, logistics, and volunteer coordination. Directed media production and outreach, reaching 440 primary students across Wat Lolei Primary School (Siem Reap) and Prek Tnot Primary School (Kampot).
-            </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-child"></i> 440 Students Reached</span>
-              <span class="impact-tag"><i class="fas fa-map-marker-alt"></i> Siem Reap & Kampot</span>
-              <span class="impact-tag"><i class="fas fa-hands-helping"></i> 50+ Volunteers</span>
+            <div class="volunteer-content">
+              <span class="volunteer-date">March 2025 – Present</span>
+              <h3>Jumneanh</h3>
+              <span class="volunteer-org">Ambassador Youth Council, U.S. Embassy Cambodia</span>
+              <p>Led youth-centered initiatives in collaboration with the U.S. Embassy.</p>
+              <div class="impact-tags">
+                <span class="impact-tag"><i class="fas fa-users"></i> 100+ Youth</span>
+                <span class="impact-tag"><i class="fas fa-globe"></i> National</span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/steamie.png" alt="STEAMIE Social Initiative" class="timeline-img" onerror="this.style.display='none'">
+          
+          <div class="volunteer-card">
+            <div class="volunteer-image">
+              <img src="assets/images/charity.png" alt="Charity" loading="lazy">
             </div>
-            <div class="timeline-header">
+            <div class="volunteer-content">
+              <span class="volunteer-date">March 8–9, 2025</span>
               <h3>Co-Founder</h3>
-              <div class="timeline-date">2024 – Present</div>
-              <div class="timeline-company">STEAMIE Social Initiative</div>
-            </div>
-            <div class="timeline-desc">
-              Co-founded educational initiative promoting STEAM concepts in rural Cambodia. Led workshops empowering high school students through hands-on learning and technology education. Created engaging curriculum focused on science, technology, engineering, arts, and mathematics.
-            </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-graduation-cap"></i> STEM Education</span>
-              <span class="impact-tag"><i class="fas fa-map-marker-alt"></i> Rural Cambodia</span>
-              <span class="impact-tag"><i class="fas fa-child"></i> Youth Empowerment</span>
+              <span class="volunteer-org">The Charity Campaign</span>
+              <p>Two-day charity reaching 440 primary students across Siem Reap and Kampot.</p>
+              <div class="impact-tags">
+                <span class="impact-tag"><i class="fas fa-child"></i> 440 Students</span>
+                <span class="impact-tag"><i class="fas fa-map-marker-alt"></i> Siem Reap & Kampot</span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/Parade.png" alt="Angkor Sangkranta 2025" class="timeline-img" onerror="this.style.display='none'">
+          
+          <div class="volunteer-card">
+            <div class="volunteer-image">
+              <img src="assets/images/steamie.png" alt="STEAMIE" loading="lazy">
             </div>
-            <div class="timeline-header">
+            <div class="volunteer-content">
+              <span class="volunteer-date">2024 – Present</span>
+              <h3>Co-Founder</h3>
+              <span class="volunteer-org">STEAMIE Social Initiative</span>
+              <p>Promoting STEAM education in rural Cambodia.</p>
+              <div class="impact-tags">
+                <span class="impact-tag"><i class="fas fa-flask"></i> STEM Education</span>
+                <span class="impact-tag"><i class="fas fa-tree"></i> Rural Cambodia</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="volunteer-card">
+            <div class="volunteer-image">
+              <img src="assets/images/Parade.png" alt="Parade" loading="lazy">
+            </div>
+            <div class="volunteer-content">
+              <span class="volunteer-date">April 2025</span>
               <h3>Parade Core Lead</h3>
-              <div class="timeline-date">April 2025</div>
-              <div class="timeline-company">Angkor Sangkranta 2025</div>
-            </div>
-            <div class="timeline-desc">
-              Coordinated parade teams from different universities, managing 200+ individuals. Handled logistics, team divisions, and collaboration with university student affairs departments. Ensured smooth execution of cultural parade activities.
-            </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-users"></i> 200+ Participants</span>
-              <span class="impact-tag"><i class="fas fa-landmark"></i> Cultural Heritage</span>
-              <span class="impact-tag"><i class="fas fa-university"></i> Multi-University</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/BP.png" alt="Bonn Phnom Season 11" class="timeline-img" onerror="this.style.display='none'">
-            </div>
-            <div class="timeline-header">
-              <h3>Core Team Member (Sales)</h3>
-              <div class="timeline-date">2024</div>
-              <div class="timeline-company">Bonn Phnom Season 11</div>
-            </div>
-            <div class="timeline-desc">
-              Taught volunteers about management, marketing, and hospitality. Oversaw workforce coordination and sales strategies for successful event execution. Developed training materials and conducted workshops for team members.
-            </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-chalkboard-teacher"></i> Volunteer Training</span>
-              <span class="impact-tag"><i class="fas fa-chart-line"></i> Sales Strategy</span>
-              <span class="impact-tag"><i class="fas fa-hotel"></i> Hospitality</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-media">
-              <img src="assets/images/ITC.jpg" alt="Innovative Tech Challenge S2" class="timeline-img" onerror="this.style.display='none'">
-            </div>
-            <div class="timeline-header">
-              <h3>Event Coordinator & Media</h3>
-              <div class="timeline-date">2024</div>
-              <div class="timeline-company">Innovative Tech Challenge S2</div>
-            </div>
-            <div class="timeline-desc">
-              Managed media production and event facilitation. Captured training and final stage moments while coordinating event logistics throughout the competition. Created promotional content and documented event proceedings.
-            </div>
-            <div class="volunteer-impact">
-              <span class="impact-tag"><i class="fas fa-video"></i> Media Production</span>
-              <span class="impact-tag"><i class="fas fa-lightbulb"></i> Tech Innovation</span>
-              <span class="impact-tag"><i class="fas fa-calendar-alt"></i> Event Planning</span>
+              <span class="volunteer-org">Angkor Sangkranta 2025</span>
+              <p>Coordinated 200+ participants from multiple universities.</p>
+              <div class="impact-tags">
+                <span class="impact-tag"><i class="fas fa-people-carry"></i> 200+ People</span>
+                <span class="impact-tag"><i class="fas fa-university"></i> Multi-University</span>
+              </div>
             </div>
           </div>
         </div>
@@ -329,286 +459,211 @@
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="section" data-page="education">
-      <h2 class="section-title">Education</h2>
-      
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Bachelor of Science in Software Engineering</h3>
-              <div class="timeline-date">Expected Graduate: 2026</div>
-              <div class="timeline-company">CamTech University, Phnom Penh, Cambodia</div>
-            </div>
-            <div class="timeline-desc">
-              Focused on software development, UX/UI design, project management, and emerging technologies. Active participant in university events and technical workshops.
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">05.</span>
+          <h2 class="section-title">Education</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Expected Graduate: 2026</span>
+              <h3 class="timeline-title">Bachelor of Science in Software Engineering</h3>
+              <span class="timeline-company">CamTech University, Phnom Penh, Cambodia</span>
             </div>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Baccalaureate in Khmer</h3>
-              <div class="timeline-date">Graduated: 2022</div>
-              <div class="timeline-company">Chea Sim Sonthormok High School, Phnom Penh, Cambodia</div>
-            </div>
-            <div class="timeline-desc">
-              Served as Class Vice President (December 2019 – September 2022), facilitating CHARACTER lessons and student-led activities. Developed strong leadership and communication skills.
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="card">
-            <div class="timeline-header">
-              <h3>Diploma in English</h3>
-              <div class="timeline-date">2017 – 2021</div>
-              <div class="timeline-company">CIA International School</div>
-            </div>
-            <div class="timeline-desc">
-              Received 2019 Global Citizen Award for outstanding contribution to the school community and demonstration of global citizenship values.
+          
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Graduated: 2022</span>
+              <h3 class="timeline-title">Baccalaureate in Khmer</h3>
+              <span class="timeline-company">Chea Sim Sonthormok High School</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-<!-- Projects Section -->
-    <section id="projects" class="section" data-page="projects">
-      <h2 class="section-title">Featured Projects</h2>
-      
-      <!-- Coding Projects -->
-      <div class="projects-category" data-filter-item data-category="coding">
-        <div class="category-header">
-          <span class="category-icon"><i class="fas fa-code"></i></span>
-          <h3>Projects</h3>
-        </div>
-        <div class="projects-grid">
-          <div class="project-card">
-            <div class="project-media">
-              <img src="assets/images/project-aichat.jpg" alt="AI-Chat for University" class="project-img" onerror="this.parentElement.innerHTML='<div class=\'project-header\'><i class=\'fas fa-robot\'></i></div>'">
-            </div>
-            <div class="project-body">
-              <h3>AI-Chat for University</h3>
-              <p class="project-role">Project Lead & Backend Developer</p>
-              <p class="project-desc">Led development of an AI-powered chat system for university students. Managed team coordination, documentation, and backend infrastructure while ensuring seamless user experience.</p>
-              <div class="project-tags">
-                <span class="project-tag">Project Management</span>
-                <span class="project-tag">Backend</span>
-                <span class="project-tag">AI</span>
-                <span class="project-tag">Leadership</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-media">
-              <img src="assets/images/project-smartbank.jpg" alt="Smart-Bank Web3" class="project-img" onerror="this.parentElement.innerHTML='<div class=\'project-header\'><i class=\'fas fa-university\'></i></div>'">
-            </div>
-            <div class="project-body">
-              <h3>Smart-Bank Web3</h3>
-              <p class="project-role">Front-End Developer</p>
-              <p class="project-desc">Built a Web3 banking interface using React.js and Tailwind CSS. Focused on creating intuitive front-end experiences for blockchain-based financial transactions.</p>
-              <div class="project-tags">
-                <span class="project-tag">React.js</span>
-                <span class="project-tag">Web3</span>
-                <span class="project-tag">Tailwind CSS</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-media">
-              <img src="assets/images/project-scholarpro.jpg" alt="ScholarPro" class="project-img" onerror="this.parentElement.innerHTML='<div class=\'project-header\'><i class=\'fas fa-graduation-cap\'></i></div>'">
-            </div>
-            <div class="project-body">
-              <h3>ScholarPro</h3>
-              <p class="project-role">Front-End Developer</p>
-              <p class="project-desc">Developed a comprehensive scholarship management system using React Native and Tailwind. Designed UX/UI components for efficient scholarship application tracking.</p>
-              <div class="project-tags">
-                <span class="project-tag">React Native</span>
-                <span class="project-tag">UX/UI Design</span>
-                <span class="project-tag">GitHub</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-media">
-              <img src="assets/images/project-ecommerce.jpg" alt="E-commerce for Eco-Products" class="project-img" onerror="this.parentElement.innerHTML='<div class=\'project-header\'><i class=\'fas fa-shopping-bag\'></i></div>'">
-            </div>
-            <div class="project-body">
-              <h3>E-commerce for Eco-Products</h3>
-              <p class="project-role">UX/UI Designer</p>
-              <p class="project-desc">Designed an e-commerce platform from scratch focusing on sustainable products. Created user-friendly interfaces emphasizing environmental consciousness and user experience.</p>
-              <div class="project-tags">
-                <span class="project-tag">UX/UI Design</span>
-                <span class="project-tag">Figma</span>
-                <span class="project-tag">Sustainability</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="project-link"><i class="fab fa-figma"></i> View Design</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-media">
-              <img src="assets/images/project-cipr.jpg" alt="CIPR" class="project-img" onerror="this.parentElement.innerHTML='<div class=\'project-header\'><i class=\'fas fa-shield-alt\'></i></div>'">
-            </div>
-            <div class="project-body">
-              <h3>CIPR</h3>
-              <p class="project-role">Lead Developer</p>
-              <p class="project-desc">Developed a comprehensive platform for [project description]. Managed full-stack development, database design, and implementation of key features.</p>
-              <div class="project-tags">
-                <span class="project-tag">Full-Stack</span>
-                <span class="project-tag">Development</span>
-                <span class="project-tag">Database</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-</section>
-
     <!-- Awards Section -->
-    <section id="awards" class="section" data-page="awards">
-      <h2 class="section-title">Awards & Achievements</h2>
-      
-      <div class="awards-grid">
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-trophy"></i></div>
-          <h3>Best Ideas Innovation Award 2025</h3>
-          <p>Recognized in China for innovative ideas and creative problem-solving</p>
+    <section id="awards" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">06.</span>
+          <h2 class="section-title">Awards & Achievements</h2>
+          <div class="section-line"></div>
         </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-medal"></i></div>
-          <h3>Top 4 Community Service</h3>
-          <p>CamTech University (2024)</p>
-        </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-rocket"></i></div>
-          <h3>UNIPRENEUR Camp Cluster 1 Semi-Finalist</h3>
-          <p>2024 Entrepreneurship Competition</p>
-        </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-certificate"></i></div>
-          <h3>Top 4 Outstanding Project at National Youth Forum</h3>
-          <p>Transparency International (2023)</p>
-        </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-star"></i></div>
-          <h3>UNIPRENEUR Sprint Top 10 Finalist</h3>
-          <p>2023 Innovation Sprint</p>
-        </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-lightbulb"></i></div>
-          <h3>2023 Ideathon Cambodia Season 2 Semi-Finalist</h3>
-          <p>National Innovation Competition</p>
-        </div>
-        <div class="award-card">
-          <div class="award-icon"><i class="fas fa-globe"></i></div>
-          <h3>2019 Global Citizen Award</h3>
-          <p>CIA International School</p>
+        
+        <div class="awards-grid">
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-trophy"></i></div>
+            <h3>Best Ideas Innovation Award 2025</h3>
+            <p>Recognized in China for innovative ideas and creative problem-solving</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-medal"></i></div>
+            <h3>Top 4 Community Service</h3>
+            <p>CamTech University (2024)</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-rocket"></i></div>
+            <h3>UNIPRENEUR Camp Cluster 1 Semi-Finalist</h3>
+            <p>2024 Entrepreneurship Competition</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-certificate"></i></div>
+            <h3>Top 4 Outstanding Project at National Youth Forum</h3>
+            <p>Transparency International (2023)</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-star"></i></div>
+            <h3>UNIPRENEUR Sprint Top 10 Finalist</h3>
+            <p>2023 Innovation Sprint</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-lightbulb"></i></div>
+            <h3>2023 Ideathon Cambodia Season 2 Semi-Finalist</h3>
+            <p>National Innovation Competition</p>
+          </div>
+          
+          <div class="award-card">
+            <div class="award-icon"><i class="fas fa-globe"></i></div>
+            <h3>2019 Global Citizen Award</h3>
+            <p>CIA International School</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section" data-page="contact">
-      <h2 class="section-title">Get In Touch</h2>
-      
-      <div class="contact-content">
-        <div class="card contact-card">
-          <p class="about-text">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!
-          </p>
-
-          <div class="contact-info-grid">
-            <div class="contact-info-item">
-              <i class="fas fa-envelope"></i>
-              <div>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">07.</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-card">
+              <div class="contact-icon-box">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
                 <h4>Email</h4>
                 <a href="mailto:soputhearith.than@gmail.com">soputhearith.than@gmail.com</a>
               </div>
             </div>
-            <div class="contact-info-item">
-              <i class="fas fa-phone"></i>
-              <div>
+            
+            <div class="contact-card">
+              <div class="contact-icon-box">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
                 <h4>Phone</h4>
                 <span>(+855) 98-555-008</span>
               </div>
             </div>
-            <div class="contact-info-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <div>
+            
+            <div class="contact-card">
+              <div class="contact-icon-box">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
                 <h4>Location</h4>
                 <span>Phnom Penh, Cambodia</span>
               </div>
             </div>
-            <div class="contact-info-item">
-              <i class="fab fa-linkedin"></i>
-              <div>
+            
+            <div class="contact-card">
+              <div class="contact-icon-box">
+                <i class="fab fa-linkedin-in"></i>
+              </div>
+              <div class="contact-details">
                 <h4>LinkedIn</h4>
-<a href="https://www.linkedin.com/in/soputhearith-than-05215b292/?trk=public-profile-join-page" target="_blank">Connect on LinkedIn</a>
+                <a href="https://www.linkedin.com/in/soputhearith-than-05215b292/" target="_blank">Connect with me</a>
               </div>
             </div>
           </div>
-
-          <form id="contactForm" data-form>
-            <div class="form-group">
-              <label for="name"><i class="fas fa-user"></i> Your Name</label>
-              <input type="text" id="name" class="form-input" data-form-input required placeholder="Enter your name">
-            </div>
-
-            <div class="form-group">
-              <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
-              <input type="email" id="email" class="form-input" data-form-input required placeholder="Enter your email">
-            </div>
-
-            <div class="form-group">
-              <label for="subject"><i class="fas fa-tag"></i> Subject</label>
-              <input type="text" id="subject" class="form-input" data-form-input required placeholder="Enter subject">
-            </div>
-
-            <div class="form-group">
-              <label for="message"><i class="fas fa-comment"></i> Message</label>
-              <textarea id="message" class="form-input" data-form-input required placeholder="Tell me about your project or inquiry..."></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" data-form-btn disabled>
-              <span><i class="fas fa-paper-plane"></i> Send Message</span>
-            </button>
-          </form>
-
-          <div class="interests-section">
-            <h3><i class="fas fa-heart"></i> Areas of Interest</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Environmental Education</span>
-              <span class="skill-tag">Youth Empowerment</span>
-              <span class="skill-tag">Technology for Social Good</span>
-              <span class="skill-tag">Entrepreneurship</span>
-              <span class="skill-tag">Social Impact Projects</span>
-            </div>
+          
+          <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Name</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="subject"><i class="fas fa-heading"></i> Subject</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="What's this about?">
+              </div>
+              
+              <div class="form-group">
+                <label for="message"><i class="fas fa-comment"></i> Message</label>
+                <textarea id="message" name="message" class="form-input" rows="5" placeholder="Your message..." required></textarea>
+              </div>
+              
+              <button type="submit" class="submit-btn">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
-</div>
 
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-bracket"><</span>ST<span class="logo-slash">/</span><span class="logo-bracket">></span>
+        </div>
+        
+        <p class="footer-text">Designed & Built by Soputhearith Than</p>
+        
+        <div class="footer-social">
+          <a href="mailto:soputhearith.than@gmail.com" class="social-link" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/soputhearith-than-05215b292/" target="_blank" class="social-link" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Soputhearith Than. All rights reserved.</p>
+      </div>
+    </div>
+    
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </footer>
+
+  <!-- JavaScript -->
   <script src="assets/js/script.js"></script>
 </body>
 </html>
